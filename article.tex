@@ -1,0 +1,427 @@
+% XeLaTeX, two passes. Libraries and data used for the analyses are separate.
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=26mm,headheight=14pt]{geometry}
+\usepackage{fontspec}
+\IfFontExistsTF{Times New Roman}{\setmainfont{Times New Roman}}{\setmainfont{TeX Gyre Termes}}
+\usepackage{graphicx,booktabs,amsmath,amssymb,needspace,microtype,array,enumitem,placeins,xurl}
+\usepackage[super,comma,sort&compress]{natbib}
+\usepackage[unicode,hidelinks,pdfhighlight=/N]{hyperref}
+\hypersetup{pdfauthor={Robin Gounder and Samuel Schmidt},pdftitle={Transcript inclusion and the depletion of AUG-forming variants in yeast leaders},pdfkeywords={population genetics, upstream AUGs, transcript inclusion, transcription start sites, Saccharomyces cerevisiae}}
+\urlstyle{same}
+\setlength{\emergencystretch}{2em}
+\setlength{\parindent}{1.2em}
+\clubpenalty=10000 \widowpenalty=10000
+\raggedbottom
+\linespread{1.105}
+\renewcommand{\bibfont}{\linespread{1.075}\small\raggedright}
+\setlength{\bibsep}{5.3pt}
+\newcommand{\mkhead}[1]{\Needspace{6\baselineskip}\section*{#1}\addcontentsline{toc}{section}{#1}}
+\newcommand{\mksub}[1]{\Needspace{5\baselineskip}\subsection*{#1}}
+\newcommand{\codeword}[1]{{\small\ttfamily #1}}
+\newcommand{\legendtext}[1]{\par\smallskip\begingroup\small\raggedright\noindent #1\par\endgroup}
+\renewcommand{\topfraction}{.92}
+\renewcommand{\bottomfraction}{.86}
+\renewcommand{\textfraction}{.07}
+\renewcommand{\floatpagefraction}{.7}
+\title{\vspace{-1.6em}Transcript inclusion and the depletion of\\AUG-forming variants in yeast leaders}
+\author{Robin Gounder\textsuperscript{1}, Samuel Schmidt\textsuperscript{1,2}\\[3pt]
+{\small \textsuperscript{1}Vaionex Corporation}\\
+{\small \textsuperscript{2}Cornell University}\\
+{\small Correspondence: \href{mailto:robin@vaionex.com}{robin@vaionex.com}}}
+\date{24 December 2026}
+\begin{document}
+\maketitle
+\vspace{-1.1em}
+\begin{abstract}
+An upstream AUG can affect its host through translation only on messages that carry the site. We compared substitutions that could form AUG with the same target changes in sequence contexts that prevent it. Across 7,961 variable positions in yeast and 3,203 additional positions in an expanded survey, the ratios of target-substitution odds ratios for full versus zero transcript inclusion were 0.256 (95\% interval 0.173–0.381) and 0.280 (0.155–0.508). AUG had the most negative interaction among 64 triplets in each panel. Its separation from close competitors was uncertain. In chromosome holdouts, allowing inclusion to have a separate slope for capable sites gained 5.27 predictive bits across the extension, or 0.00165 bits per observation. The 233 positions in previously unrepresented genes lost 1.62 bits. Tighter matching reduced support and sometimes attenuated the association. The data link transcript inclusion to variant identity. They leave the selective mechanism and generalization to new genes unresolved.
+\end{abstract}
+{\raggedright\noindent\textbf{Keywords}\quad population genetics, upstream AUGs, transcript inclusion, transcription start sites, Saccharomyces cerevisiae\par}
+
+\mkhead{Introduction}
+
+Two substitutions can change the same reference base into the same alternative and have different consequences for initiation. In RNA notation, changing C to A in CUG produces AUG. In CUC it produces AUC. The nucleotide immediately before the C can be the same and the nucleotide immediately after it is U in both examples. This comparison lets us ask whether the association with transcript inclusion depends on a base two positions away.
+
+Yun and colleagues compared the creation of upstream AUGs in polymorphic yeast sequences with a simulation.\cite{r1} Arribere and Gilbert linked transcript leaders to translation and decay.\cite{r2} Mammalian studies compared all 64 triplets for conservation \cite{r3} and compared alternative with constitutive leader regions.\cite{r4} Genome-wide studies have also examined uORF distributions across eukaryotes \cite{r5} and gain, loss and compensation in flies.\cite{r6} These precedents make depletion alone a poor test of the proposed mechanism.
+
+The specific question here is whether the relationship between inclusion and allele identity changes when the same substitution completes AUG. We estimate that difference from the positions of observed variants and the ends of reference RNA molecules. We then assess how much of the result survives changes in sequence controls, coverage, host composition and distance matching.
+
+\mkhead{Which transcripts carry the position?}
+
+Yeast transcription can begin at several positions. The resulting leader isoforms can differ in protein production.\cite{r7} Maps across conditions \cite{r8,r9} and species \cite{r10} describe both variation and stability in start use. Condition-dependent leader extensions can change which upstream reading frames occur on the message.\cite{r11} The endpoints together determine whether a molecule spans the site and the complete host coding interval.\cite{r12} Intervening termination can also affect transcript sharing between neighbouring genes.\cite{r13}
+
+\begin{figure}[!htbp]
+\centering
+\includegraphics[width=\linewidth,height=0.61\textheight,keepaspectratio]{figures/fig1.pdf}
+\legendtext{\textbf{Figure 1.} Measuring inclusion and defining the control. a, A schematic with two site-bearing reads among four reads spanning the coding interval. The short fifth read contributes to neither count. b,c, Examples in transcript orientation. Teal marks the changing position. The distal base in orange determines whether the target substitution produces AUG. Other alternatives at the changing position count as non-target outcomes. The examples illustrate the rule, not particular variants.}
+\end{figure}
+
+We divided the number of reads spanning both the candidate triplet and the complete coding interval by all reads spanning the coding interval. We averaged the fractions from TIF-seq \cite{r12} and a separate long-read study reported as a preprint,\cite{r14} giving the assays equal weight. Counting the fraction of site-bearing reads reaching the host would answer a different question. A short RNA ending before the coding start cannot carry the complete host.
+
+The denominator concerns physical coverage. Start-dependent repression in reporter assays \cite{r15} and effects of natural leader sequences \cite{r16} show why inclusion alone cannot specify the response of an individual molecule. RNA surveillance can also change the mixture measured at steady state.\cite{r17}
+
+\mkhead{A sharper decline where the change completes AUG}
+
+We compared the target base with the other observed alternatives at variable sites in the population survey of Peter et al. \cite{r18} and at additional positions in the expanded survey of Loegler et al..\cite{r19,r20} Both analyses used the same reference genome and RNA assays. The isolate collections overlap.
+
+Pooling across inclusion levels largely obscures the difference. Target substitutions account for 613 of 1,944 AUG-capable sites (31.5\%) and 1,929 of 6,017 controls (32.1\%) in the earlier panel. In the extension the corresponding proportions are 278 of 827 (33.6\%) and 746 of 2,376 (31.4\%). The distinguishing feature is how the proportions change with inclusion.
+
+\begin{figure}[!htbp]
+\centering
+\includegraphics[width=\linewidth,height=0.61\textheight,keepaspectratio]{figures/fig2.pdf}
+\legendtext{\textbf{Figure 2.} Target substitution frequency among observed variant sites. a,b, Points are raw fractions at mean inclusion within four bins bounded by 0, 10, 50, 90 and 100\%. Upper endpoints are included. Curves average fitted probabilities over each class at fixed inclusion. All 7,961 earlier sites and 3,193 of 3,203 extension sites enter the fit. Shading gives pointwise 95\% delta-method intervals. c, Host-clustered 95\% intervals for the change in odds from zero to complete inclusion and for the ratio of the two changes. Values below one for the ratio indicate a steeper decline in AUG-capable contexts. Sources.\cite{r18,r19,r20,r12,r14}}
+\end{figure}
+
+At AUG-capable positions in the earlier panel, the target accounted for 436 of 1,165 alternatives (37.4\%) at inclusion up to 10\% and 47 of 321 (14.6\%) above 90\%. Controls changed from 31.9\% to 28.6\%. In the extension the corresponding fractions were 39.7\% and 18.2\% for AUG-capable sites and 30.4\% and 32.7\% for controls.
+
+After sequence and distance adjustment, the odds ratio for full versus zero inclusion was 0.214 in AUG-capable contexts and 0.833 in controls in the earlier panel. In the extension these estimates were 0.248 and 0.885. The ratio compares these slopes. It is not a fold change in the mutation rate.
+
+\mkhead{Does one comparator account for the difference?}
+
+The contrast was present at both outer positions. For the first base, the ratio of odds ratios was 0.227 in the earlier panel and 0.173 in the extension. For the third base it was 0.280 and 0.302. The middle position has no equivalent control because both remaining bases touch the changing base.
+
+\begin{figure}[!htbp]
+\centering
+\includegraphics[width=\linewidth,height=0.61\textheight,keepaspectratio]{figures/fig3.pdf}
+\legendtext{\textbf{Figure 3.} Alternative controls and chromosome influence. a, Ratios and host-clustered 95\% intervals on logarithmic axes. The first four rows change the inclusion measure. The remaining rows compare AUG-capable positions with one control outcome at a time. Labels name the triplet produced by the target substitution in controls. b, Each point refits the main model after omitting one chromosome. The vertical scale gives the ratio of odds ratios. Dashed lines show the respective full estimates. Sources.\cite{r18,r19,r20,r12,r14,r17}}
+\end{figure}
+
+All twelve single-control point estimates were below one. The GUG comparison in the extension was compatible with either direction (0.484, 95\% interval 0.146–1.610). Different comparisons share sites. Some non-AUG codons can initiate translation,\cite{r21} so the controls are not necessarily biologically inactive.
+
+Using either RNA assay separately gave estimates between 0.255 and 0.301 across panels. Requiring at least 50 complete-host reads in each assay gave 0.231 and 0.329. No chromosome omission moved the estimated ratio above 0.35.
+
+\mkhead{The amount of comparable data limits precision}
+
+We checked the pooled regression by requiring each sequence and distance group to contain both high- and low-inclusion sites in both sequence classes. We then compared the high-minus-low change in target frequency between the AUG-capable and control classes. This measures a difference in percentage points on a restricted set of sites.
+
+\begin{figure}[!htbp]
+\centering
+\includegraphics[width=\linewidth,height=0.61\textheight,keepaspectratio]{figures/fig4.pdf}
+\legendtext{\textbf{Figure 4.} Matching, host effects and triplet specificity. a, Each cell reports the difference between the two changes and the number of contributing sites. Row labels give the low and high cutoffs. Only groups with all four combinations enter. b, Linear probability interaction estimates with 95\% intervals. Circles and squares denote the two panels. The last row restricts within-host comparisons to hosts with both classes. c, Scores compare the inclusion of target-forming and other changes within sequence and distance groups. Each dot is a triplet. The score for AUG uses all three positions. Sources.\cite{r18,r19,r20,r12,r14}}
+\end{figure}
+
+With 10-base bands and 10\% and 90\% cutoffs, the earlier difference was \ensuremath{-}19.4 points across 635 sites. Only 81 sites in ten groups contributed to the extension estimate of \ensuremath{-}13.5 points. Splitting at 50\% instead gave \ensuremath{-}20.5 and \ensuremath{-}1.4 points. The sensitivity grid changes both the comparison and its population. The small extension estimates in some cells argue against treating any single magnitude as universal.
+
+In a separate analysis restricted to genes with both sequence classes, the within-host interaction was \ensuremath{-}19.5 points (95\% interval \ensuremath{-}26.2 to \ensuremath{-}12.8) across 1,148 hosts and \ensuremath{-}23.0 points (\ensuremath{-}37.2 to \ensuremath{-}8.9) across 419. A constant difference between hosts cannot by itself explain those estimates.
+
+\mkhead{Does AUG stand out under the same interaction test?}
+
+The earlier triplet screen uses three positions and compares mean inclusion. Here we repeat the main outer-position design for every possible target. For each target, we require its middle base and a changeable outer position. The distal base determines capability. We discard ambiguous positions and controls capable of forming the target in another frame. The response is whether the observed substitution supplies the requested base. We fit a linear probability model with precursor by position by mutation-context intercepts, ten-base bands, linear distance, inclusion and inclusion by capability. The AUG fits recover the 7,961 and 3,203 sites in the main comparison.
+
+\begin{figure}[!htbp]
+\centering
+\includegraphics[width=\linewidth,height=0.61\textheight,keepaspectratio]{figures/fig5.pdf}
+\legendtext{\textbf{Figure 5.} Target specificity in the outer-position analysis. a, Each point represents a target, with the two nearest competitors labelled alongside AUG. Negative interactions indicate stronger depletion at capable positions. b, Rank frequencies under shared host perturbations, with rank one the most negative. Sequence and RNA inputs as in Figure 4\cite{r18,r19,r20,r12,r14}.}
+\end{figure}
+
+Across a unit change in inclusion the AUG interactions were \ensuremath{-}18.41 and \ensuremath{-}19.08 percentage points. GGC was next in the earlier panel (\ensuremath{-}13.91) and UUC in the extension (\ensuremath{-}11.78). AUG ranked first in both first-base comparisons and first and third respectively at the third base. Excluding sites where a change would also destroy an existing copy of the tested triplet in any of the three overlapping windows left both pooled ranks unchanged. This check cannot restore positions already excluded by the source screen for AUG loss.
+
+We summed linear regression influence contributions by host. Within each panel we added the resulting 64-component vectors to the fitted coefficients after multiplying each host vector by an independent standard normal draw shared across targets. Across 20,000 draws AUG ranked first in 82.5\% and 74.9\%. For the 63 differences from AUG, we used the 95th percentile of the maximum absolute standardized perturbation to construct simultaneous intervals within each panel. These separated AUG from 58 and 26 targets respectively. This approximation assumes independent hosts, leaves the sampled design fixed and cannot correct target-specific ascertainment. Rank stability is conditional on the observed data. It gives no probability that AUG is unique in nature.
+
+\mkhead{How much does the interaction predict?}
+
+A large odds ratio contrast can add little information about which particular substitution occurred. We therefore compared two models in the extension. Both allowed AUG-capable and control positions to follow different distance trends. One imposed a shared slope for inclusion. The other allowed the slope to differ by capability. Each prediction came from earlier-panel positions on other chromosomes.
+
+The distinct slopes gained 5.27 bits across 3,203 positions, or 1.65 bits per thousand. The gain split almost equally between capable positions (2.61 bits) and controls (2.66). Mean squared probability error fell by 0.00058. Nine of sixteen chromosomes favoured separate slopes. Omitting each chromosome’s contribution in turn gave gains from 2.04 to 7.81 bits. A less flexible model forcing a common distance trend yielded 14.58 bits. Accounting for differences in geometry therefore matters even when the sign survives.
+
+\begin{figure}[!htbp]
+\centering
+\includegraphics[width=\linewidth,height=0.61\textheight,keepaspectratio]{figures/fig6.pdf}
+\legendtext{\textbf{Figure 6.} Prediction of the observed substitution in the extension. a, Points give the total log score gain for a separate inclusion slope. Lines give the range after dropping one chromosome contribution at fixed predictions. All rows except the first use separate geometry terms by capability. b, Bars sum the chromosome contributions shown as points. Seen and new refer to host representation in the earlier panel before holding out chromosomes.}
+\end{figure}
+
+The extension contains new positions in a partially shared population. Of 1,671 hosts, 1,532 also appear in the earlier panel. Their 2,970 positions gained 6.89 bits. The other 139 hosts contributed 233 positions and lost 1.62 bits. No host on the scoring chromosome supplied training rows. Prior representation marks a difference in the sampled genes. It does not imply that a model saw the same gene during fitting. The small subgroup and its uneven chromosome contributions leave transfer to new genes unresolved.
+
+\mksub{How concentrated is the predictive gain?}
+
+One chromosome contributed 3.23 of the 5.27 bits. To assess dependence on pairs of chromosomes we removed each of the 120 pairs of contributions in turn, retaining the original fitted probabilities. Only one deletion reversed the sign overall. The subgroup of previously unrepresented genes showed a different pattern. Although 78 of 139 hosts gained, losses in other hosts outweighed those gains. The number of hosts helped and the aggregate forecast score answer different questions.
+
+\par\smallskip\noindent\begin{minipage}{\linewidth}
+\small\setlength{\tabcolsep}{4pt}\renewcommand{\arraystretch}{1.21}
+\begin{tabular}{>{\raggedright\arraybackslash}p{\dimexpr0.21\linewidth-2\tabcolsep\relax}>{\raggedright\arraybackslash}p{\dimexpr0.12\linewidth-2\tabcolsep\relax}>{\raggedright\arraybackslash}p{\dimexpr0.15\linewidth-2\tabcolsep\relax}>{\raggedright\arraybackslash}p{\dimexpr0.13\linewidth-2\tabcolsep\relax}>{\raggedright\arraybackslash}p{\dimexpr0.23\linewidth-2\tabcolsep\relax}>{\raggedright\arraybackslash}p{\dimexpr0.16\linewidth-2\tabcolsep\relax}}
+\toprule
+{\bfseries Host group} & {\bfseries Positions} & {\bfseries Hosts gaining} & {\bfseries Gain (bits)} & {\bfseries Range after two omissions} & {\bfseries Positive totals} \\\midrule
+All & 3,203 & 907 / 1,671 & +5.27 & \ensuremath{-}0.18 to +9.23 & 119 / 120 \\
+Represented & 2,970 & 829 / 1,532 & +6.89 & +1.34 to +10.78 & 120 / 120 \\
+Previously absent & 233 & 78 / 139 & \ensuremath{-}1.62 & \ensuremath{-}3.25 to +0.64 & 11 / 120 \\
+\bottomrule
+\end{tabular}
+\end{minipage}\par\smallskip
+
+Host gain sums the log scores of all positions assigned to a gene. The deletion sets overlap, so the positive totals describe sensitivity. They cannot be treated as independent replication counts. This check uses the outer-position control comparison in Figure 6. The deletion analysis in Supplement 1 uses a different set of candidate positions.
+
+\mksub{Three distinctions that change the interpretation}
+
+First, the median-split contrast in the extension shrank from \ensuremath{-}13.46 to \ensuremath{-}1.37 percentage points as the matching band narrowed from 200 to ten bases, reducing support from 3,203 to 413 rows. The more extreme inclusion cutoffs still produced negative estimates in narrow bands, with only 81 and 218 observations. The change combines adjustment and a change of sample.
+
+Second, the allele contrast differs from a special penalty for the first start. In a separate analysis restricted to AUG opportunities, predicted first-start exposure contributed essentially no gain beyond flexible leader geometry. Supplement 1 compares that model with total inclusion. Third, a reporter only measures an effect in its construct. Of eleven natural matches to a reporter substitution in the reverse direction, six have complete RNA contrasts. Supplement 2 shows how varying the output of the carrying messages alters the projection to the host.
+
+\FloatBarrier
+\mkhead{Which explanations remain plausible?}
+
+The same change in target-base frequency could reflect mutation, differential survival of alleles, or ascertainment. In yeast, spontaneous mutation rates and spectra vary with environment \cite{r22} and strain background.\cite{r23} Rare polymorphisms can help assess mutational spectra,\cite{r24} but carrier count alone cannot date a variant. Low-frequency alleles can also contribute to expression differences.\cite{r25} Comparing the same target substitution and its immediate neighbours addresses a narrow alternative explanation in which those features alone determine the association.
+
+The distal base is an unavoidable difference in this design. It might change the wider mutation spectrum, an RNA structural feature or recognition by another factor. A control that exactly matched all three triplet bases would also fix the ability to form AUG. We therefore cannot infer the counterfactual effect of changing only the ability to initiate translation. Unequal frequencies of different sequence contexts could also matter. Allowing separate inclusion slopes for each combination of changing position and immediate mutation context yielded ratios of 0.252 and 0.253. Allowing the two classes to differ in distance-band effects as well gave 0.155 and 0.260.
+
+\mkhead{Where a mechanistic claim would go too far}
+
+A potential AUG need not start a translated reading frame. Some gains could extend the main protein. Choice of start site affects ribosome loading,\cite{r26} and temperature can change translation of upstream regions.\cite{r27} Mammalian reporter evidence shows that reinitiation and mRNA decay can coexist.\cite{r28} Reference read fractions reflect both production and survival. Differential capture and RNA turnover may already have altered the measured proportion of long molecules.
+
+If the site occurs on a fraction f of complete messages and all messages would otherwise contribute equally, abolishing output from site-bearing messages removes at most f of baseline output at fixed abundance. This bound does not apply when the affected class has different baseline output, the allele changes RNA abundance or more than one class responds. A separate reporter interaction analysis in the companion synthesis had weak predictive support. We therefore leave the magnitude and mechanism of any protein effect open.
+
+\mkhead{A discriminating replication}
+
+A useful test would fix the outer-position control, coverage rule and interaction before examining another population. Estimate inclusion in the same genetic backgrounds as the variants and measure allele-specific transcript abundance and protein output. Compare the inclusion-only prediction with one using the conditional response on messages that carry the site. Failure of the sequence interaction in a well-covered new panel would weaken the specificity claim. An association that survived without a corresponding translational difference would favor explanations involving RNA or mutation.
+
+\FloatBarrier
+\mkhead{Constructing the population ledger}
+
+We used the sacCer3 reference and gene annotation from UCSC.\cite{r29} Following the comparative approach of Kellis et al.,\cite{r30} we used the archived UCSC multiple alignment \cite{r31} to require agreement of the reference triplet with S. paradoxus and S. mikatae. Agreement imperfectly proxies ancestry. A gain here is defined relative to the reference, which can differ from the ancestral state.
+
+We considered complete triplets in the 200 bases before the annotated coding start in the screened intron-free host set. The changing base had to lie outside annotated coding spans. We excluded changes disrupting existing AUGs. The retained biallelic segregating records had at least 90\% typed and a reference frequency of at least one half. We used the archived filters and orientation records in the source analysis. The genomic coordinate is zero-based in the distributed tables. RNA notation uses U for T.
+
+The extension separates 2,022 additional labels from the 1,012-label earlier union in the archive of 3,034 isolates. We required no earlier variant call at that position and no alternative carriers among the earlier labels in the joint calls. A missed earlier call remains possible. Structural variation \cite{r32} and population-specific gene content \cite{r33} limit transfer of reference coordinates across isolates. Sites, rather than carriers, contribute observations.
+
+\mkhead{Linking RNA molecules}
+
+We used the S1 table of paired transcript boundaries from Pelechano, Wei and Steinmetz,\cite{r12} pooling glucose and galactose read counts. We also pooled the three reference-background mature RNA runs SRR40726912, SRR40726910 and SRR40726899 from Bai et al.,\cite{r14} obtained through the Sequence Read Archive.\cite{r34} We reused primary alignment endpoints after filtering for mapping quality at least 20, aligned reference span and read length at least 40 bases, at most 10\% edit distance relative to read length, no hard clipping and at most 20 clipped bases. The endpoints can span internal gaps.
+
+For each assay, complete reads had to cover both boundaries of the coding interval on the correct strand. We required at least ten such reads per assay. Among those, the numerator also required reaching the first base of the triplet. The two fractions were averaged without weighting by library size. In a separate sensitivity analysis we substituted cumulative wild-type start signal from the archived Malabat et al. maps \cite{r17} for this mean. Independent transcript annotation studies \cite{r35} motivate sensitivity to end assignment. No reads from that annotation study entered the calculation.
+
+These restrictions yielded 58,729 earlier and 25,269 extension windows before selection of the outer-position comparisons. Multiple windows can cover the same variant. The full window ledger and the restricted site ledgers are supplied separately.
+
+\mkhead{The outer-position test}
+
+For position one, the middle base is U and the reference first base differs from A. The target base is A. AUG is possible if the third base is G. For position three the middle base is U and the reference third base differs from G. The target base is G. AUG is possible if the first base is A. The binary outcome Y indicates the observed target alternative. The other alternative bases together form the comparison. We excluded genomic positions appearing more than once in this candidate set and controls at eligible AUG opportunities in another window.
+
+The logistic model uses the following parameters, with f scaled from zero to one and C equal to one for AUG-capable contexts.
+
+\[\operatorname{logit}\Pr(Y=1)=\alpha(\text{stratum})+\gamma(\text{band})+\delta\,\text{distance}+\beta f+\theta fC\]
+
+Strata encode the precursor, changing position and mutation-centred trinucleotide. The class main effect is absorbed by the stratum. Bands begin at one base and span ten positions. We use distance from the triplet start to the coding start. The target is A for first-position variants and G for third-position variants. An intercept for each stratum therefore accommodates different baseline frequencies for each requested change. The primary statistic exp(\ensuremath{\theta}) divides the inclusion odds ratio in AUG-capable contexts by the control odds ratio. For a 50-point increase in inclusion the model implies ratios of 0.506 and 0.529, the square roots of the full-range estimates. The full-range comparison extrapolates within some strata. We assess limited overlap separately.
+
+For each unpenalized logistic fit we removed strata with no outcome variation. Their intercepts otherwise diverge and the strata give no slope information. In the main extension fit this removed ten GUU controls with a UUU mutation context and no target changes. The fitted sample had 3,193 sites at 1,669 hosts. All sites remained in the descriptive and linear comparisons.
+
+We used host-clustered sandwich errors \cite{r36} with finite-sample correction in logistic models. Intervals use \ensuremath{\pm}1.96 standard errors on the log scale before exponentiation. The probability curves use the covariance of the fitted coefficients with a first-order delta method. They describe the fitted mean within each observed class. They do not represent predictions in independent populations.
+
+\mkhead{Additional comparisons}
+
+We refitted the interaction separately by outer position and for each of three possible non-AUG distal bases per position. Other fits excluded sites where any alternative could create a second AUG in an overlapping window, or retained only groups containing both classes at the same position, immediate context and distance band. The estimated ratios were 0.248 and 0.274 after the first restriction and 0.251 and 0.283 after the second. Deleting each chromosome in turn tests influence. The 16 deletions share observations.
+
+For linear probability estimates we used the same design with an identity link. Within-host models subtracted each host mean from the response and all predictors before least squares, dropping linearly dependent columns. We used uncorrected host-clustered sandwich errors for these diagnostic fits. The interaction estimates a difference in fitted probability changes. The model can produce probabilities outside the unit interval.
+
+\mkhead{Matching without a logistic curve}
+
+We grouped sites by the changing position, mutation-centred trinucleotide and distance band. A site was low if f was at or below the lower cutoff and high if it exceeded the upper cutoff. Sites in between were omitted. Within each group with both classes at both levels, we calculated the high-minus-low target fraction in AUG-capable contexts minus the corresponding control difference.
+
+The weight for a group was the reciprocal of the sum of the four reciprocal cell sizes. This limits the contribution of groups with a sparse cell. For the 10-base, 10\% and 90\% comparison, weighting groups equally instead gave \ensuremath{-}18.4 and \ensuremath{-}11.2 points. The sensitivity grid reports descriptive changes. We do not interpret the 24 overlapping estimates as independent tests.
+
+\mkhead{Triplet comparison}
+
+For each of 64 possible targets, we used precursors one substitution away at the variable base. We grouped by precursor, changing position, mutation-centred trinucleotide and 10-base band. For a group with a gains and b other changes, we multiplied the difference in mean inclusion between outcomes by ab/(a + b). Summing those contributions and dividing by the fixed-margin standard deviation gives the score in Figure 4c. With n = a + b and mean inclusion m, a group contributes ab times the sum of (f \ensuremath{-} m)\ensuremath{^2} divided by n(n \ensuremath{-} 1) to the variance. Groups lacking either outcome contribute zero.
+
+AUG ranked lowest in both panels (scores \ensuremath{-}7.21 and \ensuremath{-}3.51). This analysis includes middle-base substitutions, unlike the main interaction. The available opportunities differ by target and the source ledger removed losses of existing AUGs specifically. Windows share positions and hosts. The rank is descriptive and cannot supply a multiple-testing probability.
+
+\mkhead{Data, code and scope}
+
+The analysis was developed after inspection of the original results. The scripts and tables retain the full set of comparisons described here. No independent confirmation cohort was held back. An exact-distance comparison for AUG alone retained only 158 informative extension rows, with a score of \ensuremath{-}0.96. Limited common support remains the main statistical obstacle.
+
+The accompanying source archive contains the full covered-window ledger, input hashes, both outer-position ledgers, all plotted summaries and Python scripts. NumPy \cite{r37} and pandas \cite{r38} support the tabulation. SciPy \cite{r39} supports numerical calculations and Matplotlib \cite{r40} renders the figures. Rebuilding the initial windows requires local upstream archives. The statistical analyses and plots run from the included tables.
+
+\mkhead{Chromosome holdout and scoring}
+
+The discovery calls come from Peter et al. \cite{r18} and their \href{http://1002genomes.u-strasbg.fr/files/}{1,011-isolate archive}. The extension uses the variant deposit by Loegler, Friedrich and Schacherer \cite{r20} associated with their population study.\cite{r19} Malabat et al. \cite{r17} supplied the wild-type start tracks in \href{https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GSE64139}{GSE64139} through GEO.\cite{r41} The six records are GSM1565066, GSM1565070, GSM1565074, GSM1565078, GSM1565082 and GSM1565086. For the distinction between row-level and cluster-level uncertainty, see Cameron and Miller.\cite{r36} The penalized prediction analysis uses scikit-learn.\cite{r42}
+
+For Figure 6 we used both coverage-filtered outer-position ledgers and retained homogeneous strata in penalized prediction. The logistic design used an intercept, full indicators of precursor by mutation position by immediate context, ten-base bands and signed offset divided by 100. Capability follows from the precursor and position. The flexible design interacted each distance term with capability. Both nested fits then added mean inclusion on its original 0–1 scale. Only the larger fit included its product with capability. We used the Newton–Cholesky solver for L2 logistic regression in scikit-learn with inverse penalty 1, tolerance $10^{-10}$ and 2,000 iterations allowed. An independent sparse fit with L-BFGS-B agreed within 0.000002 in probability on all extension rows. The initial default solver gave 5.28 bits. The model comparison is insensitive to this numerical difference. Sensitivities used inverse penalties 0.1 and 10, individual RNA assays and removal of positions capable of making AUG in a different overlapping window. The same design was fitted separately for each held-out chromosome.
+
+For each observed binary outcome, we summed $\log_2$ ratios of assigned probabilities. Positive changes favour the larger model. In the squared-error comparison we subtracted the larger model’s mean error from the smaller model’s. Fold training sets overlap. Deletion ranges describe concentration of contributions and provide no confidence level. We selected these comparisons after seeing associations in both surveys. Independent prospective validation remains outstanding.
+
+\FloatBarrier
+\mkhead{Supplement 1 · Which exposure predicts allele identity?}
+
+The cap analysis asks a different question from Figure 6. It includes all three mutation positions and restricts attention to opportunities capable of making AUG. It uses 4,080 earlier and 1,790 extension comparisons. The same source surveys supply both analyses. The subsets overlap at all 2,771 capable comparisons in the outer-position analysis. The cap data describe potential transcription starts before requiring evidence that a read also spans the coding interval.
+
+\mksub{Prediction beyond leader geometry}
+
+We held out one chromosome at a time, trained on the other 15 in the earlier panel and predicted outcomes on that chromosome in both panels. A positive gain in bits means the augmented model assigned higher joint predictive probability under the row-wise scoring rule. The scores quantify prediction of allele identity among opportunities. They do not measure evolutionary fitness.
+
+\begin{figure}[!htbp]
+\centering
+\includegraphics[width=\linewidth,height=0.61\textheight,keepaspectratio]{figures/figS1.pdf}
+\legendtext{\textbf{Figure S1.} Incremental predictive value. The core model uses opportunity stratum, distance, squared distance, mean leader length, local window GC, start signal and host coding length. The flexible model adds ten-base distance classes, previous and subsequent AUG indicators, distance relative to mean length, its square, a threshold and an interaction. The next steps add modal and then longest observed leader lengths and their inclusion indicators. The last two comparisons were added after seeing the initial scores. A training fold never uses outcomes on its test chromosome. Wins count chromosomes with positive gains. The total score weights comparisons, so its sign need not follow the majority of folds. Sources\cite{r18,r19,r20,r17}.}
+\end{figure}
+
+In the extension, first-AUG exposure improved core prediction by 1.59 bits in total. Against the flexible baseline it lost 0.022 bits. Total inclusion added 5.97 and 2.31 bits respectively. Only seven of sixteen chromosomes favored adding total inclusion to the flexible model. The alternative cap map gave positive total-inclusion gains on twelve chromosomes when compared with the stronger model including modal and longest leaders. The size of that benefit remained small at 2.75 bits in total.
+
+An earlier analysis assigned each gene the average profile of 100 training genes with similar mean leader lengths. This approximation correlated at 0.979 with observed total inclusion in the extension and differed by 4.4 percentage points on average. It needs a measured mean length. It cannot establish that DNA sequence alone predicts inclusion.
+
+\mksub{First versus preceded starts}
+
+The first-AUG model treats messages with a preceding AUG as contributing zero first exposure. That does not imply zero biological effect. We therefore fit first and preceded fractions jointly, with excluded messages as the reference. Comparing their slopes holds total inclusion constant.
+
+\begin{figure}[!htbp]
+\centering
+\includegraphics[width=\linewidth,height=0.61\textheight,keepaspectratio]{figures/figS2.pdf}
+\legendtext{\textbf{Figure S2.} A direct test of the first-start interpretation. In the schematic, a dot marks a transcript start, a dark vertical mark is a preceding AUG, the colored mark is the candidate, and the blue block is the coding start. At right, values below one indicate stronger depletion for first exposure. Horizontal bars are 95\% host-clustered intervals. Prior only restricts to genes with an upstream AUG before the site in the window. Unique excludes repeated genomic positions under flexible adjustment. Ratios compare the two exposure effects within a joint model. These intervals allow important differences in either direction. Sources\cite{r18,r19,r20,r17}.}
+\end{figure}
+
+The ratio of odds ratios comparing first to preceded exposure was 0.74 (0.34–1.63) in the earlier panel and 1.16 (0.40–3.39) in the extension. The intervals include a wide range of possible differences. In the extension only 320 comparisons have more than 1\% preceded exposure. The component model was exploratory. The result establishes neither equivalence nor a privileged effect of the first start.
+
+\textbf{Post hoc sensitivity analysis. Does the prediction gain depend on a few chromosomes?}
+
+We removed one or two chromosome contributions at a time from the extension scores against the flexible baseline. Predictions stayed fixed. Total inclusion gained 0.39 to 3.33 bits after any single omission. Removing two chromosomes gave a range of \ensuremath{-}1.41 to 4.01 bits, with a loss in 7 of 120 combinations. First-AUG exposure ranged from \ensuremath{-}2.02 to +0.58 bits after a single omission. The small gain for total inclusion therefore survives any one deletion but depends on the chromosome mix. These overlapping subsets measure influence and cannot supply independent replication.
+
+\mkhead{Coverage-matched comparisons}
+
+We trained on 3,179 earlier comparisons and scored 1,398 extension comparisons in 1,043 hosts with at least ten complete host reads per assay. Each fit excluded the chromosome being scored. We averaged inclusion from \href{https://doi.org/10.1038/nature12121}{Pelechano et al.} and the \href{https://doi.org/10.64898/2026.10.08.757737}{Bai et al. preprint} as in the paired-end analysis. We summed $\log_2$ ratios of probabilities assigned to observed outcomes. These totals describe prediction across correlated comparisons.
+
+The flexible baseline used sequence strata, distance in ten-base bands starting at one, linear and quadratic distance, GC, log start count, log length, mean leader length, flanking AUG indicators, the distance minus mean length and its square, its nonpositive indicator and the distance by length product. The synthesis baseline replaces the last four terms with relative distance and starts bands at zero. Logistic fits standardized numeric inputs within training data and used an L2 penalty with C = 1.
+
+Inclusion improved scores on 11 of 16 chromosomes under flexible geometry and 8 under the synthesis baseline. Removing one chromosome’s contribution at fixed predictions gave ranges of 1.83 to 5.09 and \ensuremath{-}0.08 to 7.32 bits. Of the total 3.54 and 4.27 bits, 1.52 and 4.69 came from 427 comparisons in 332 hosts absent from the earlier panel. Scores for the remaining 971 were 2.02 and \ensuremath{-}0.41. Prior host representation defines a subgroup only. All test chromosomes stayed out of training.
+
+Adding inclusion after total cap exposure gained just 0.45 and 0.29 bits. In the reverse comparison, adding cap exposure to measured inclusion lost 1.52 and 4.73 bits. The joint fit also slightly worsened mean squared probability error relative to cap exposure alone (increases of 0.000016 and 0.000023). Incremental gains depend on model specification and scoring rule. The data give no consistent reason to prefer the combined fit. These comparisons cannot separate selection on translation from selection on correlated promoter features.
+
+\begin{figure}[!htbp]
+\centering
+\includegraphics[width=\linewidth,height=0.61\textheight,keepaspectratio]{figures/figS3.pdf}
+\legendtext{\textbf{Figure S3.} Predictive gains for the coverage-matched extension. Chromosome deletions assess concentration of the score. Their range is a sensitivity summary. See the archived transfer table.}
+\end{figure}
+
+\textbf{Prediction.} We used L2-penalized logistic regression with C = 1 for the primary audit. Continuous feature scaling uses training rows only. Context and band indicators are unscaled. Total log-score gain sums $\log_2$ of the augmented probability divided by baseline probability for the observed outcome. Overlapping training sets make fold scores dependent. The audit protocol was written after the original associations were known. The modal, longest, second cap-map, penalty and component checks were added subsequently. The longest observed leader is restricted to the same 200-nt window. Modal ties favor the longer leader.
+
+\FloatBarrier
+\mkhead{Supplement 2 · From reporter effects to host projections}
+
+\mkhead{When the reporter and natural allele coincide}
+
+The population gain analysis starts from non-AUG reference triplets. For a separate direct comparison we reversed the orientation and searched for existing AUG sites where the AAG reporter control also occurs in the population. Eleven positions matched. Six had positive, complete RNA measurements for all three reporter contrasts.
+
+\begin{figure}[!htbp]
+\centering
+\includegraphics[width=\linewidth,height=0.61\textheight,keepaspectratio]{figures/figS4.pdf}
+\legendtext{\textbf{Figure S4.} a, Open circles are the three reported log contrasts after RNA adjustment. Green dots show means and lines span replicates. b, Squares show the implied site-specific deficit. Orange dots show the projected deficit after accounting for inclusion. Negative values indicate higher output with AUG. The lines show rescaling, not uncertainty. Sources\cite{r18,r12,r15,r14}.}
+\end{figure}
+
+\mksub{From conditional response to host output}
+
+Let f be the fraction of complete host messages containing the site, r their relative output without the start, and q their output with AUG relative to AAG. At fixed message abundance, baseline output is proportional to 1 \ensuremath{-} f + rf. The predicted fractional loss is
+
+\[L=\frac{rf(1-q)}{1-f+rf}.\]
+
+Figure S4 assumes r = 1 and q = $2^{-\Delta}$, where \ensuremath{\Delta} is the $\log_2$ reporter contrast per RNA. At YLR324W the implied 48.5\% site deficit becomes 34.6\% at 71.2\% inclusion. At YOL043C a larger 65.1\% deficit becomes only 5.9\% at 9.0\% inclusion. One YOL043C replicate reverses direction. All three YNL234W contrasts favor AUG. Three sites have mixed replicate signs. Only YBR105C and YLR324W show consistent positive contrasts.
+
+These projections assume comparable isoforms and fixed RNA abundance. The AAG allele disrupts an existing reference AUG here. These are separate sites from the gain analysis. Neither host protein output nor allele-specific inclusion was measured in the carriers. The six cases cannot establish a relationship to fitness.
+
+\mkhead{How much repression could reach the host?}
+
+The six exact allele matches address a narrow question. Here we retain all 251 usable May et al. reporter records with measured boundaries, averaging the log contrast at one duplicate site. The 250 positions span 221 genes. This broader set does not establish that a natural allele segregates at each position.
+
+For RNA-normalized \ensuremath{\Delta} = $\log_2$(AAG/AUG), define the reporter deficit as 1 \ensuremath{-} $2^{-\Delta}$. If carrying messages contribute r times the baseline output per molecule of other messages, multiply that deficit by rf/(1 \ensuremath{-} f + rf), where f is the fraction carrying the position. We hold transcript abundance and the reporter effect fixed.
+
+\begin{figure}[!htbp]
+\centering
+\includegraphics[width=\linewidth,height=0.61\textheight,keepaspectratio]{figures/figS5.pdf}
+\legendtext{\textbf{Figure S5.} Panel a shows nonnegative reporter deficits with mean inclusion and equal output. Orange marks a fall from at least 50\% to below 25\%. Panel b uses all 250 positions. Sources\cite{r15,r12,r14}.}
+\end{figure}
+
+With equal baseline output and mean inclusion, 29 of 68 positions with at least 50\% reporter repression retained that magnitude. Twenty fell below 25\%. Only 12 of the top 25 retained a top-25 rank. At 30 reads per assay, 178 positions remained and the count changed from 46 to 23.
+
+Across both assays and r = ¼, ½, 1, 2 and 4, 17 of the original 68 retained at least 50\% throughout. Seven stayed below 25\% even at r = 4 in both assays. These extremes prioritize different predictions for endogenous measurements. The projected outputs reuse the measured inclusion fractions and provide no independent fitness validation.
+
+\mksub{Reporter eligibility}
+
+For direct matches we required intron-free hosts, exact annotated positions and AUG sequence. Of 865 reporter records, 790 passed and 353 had adequate endpoint coverage (350 distinct sites). We required clean, unique population SNV records with at least 910 calls and no flagged indel overlap. We verified the 11 AAG contrasts in the original workbook and recounted carriers in the archived genotype arrays. Other triplet changes are distinct perturbations.
+
+\FloatBarrier
+\mkhead{AI assistance}
+OpenAI Codex was used extensively to develop research questions, write and run analysis code, reanalyse published data, develop and test statistical comparisons, check references, prepare figures, interpret results, draft and revise the manuscript, and prepare the LaTeX files.
+\Needspace{9\baselineskip}
+\addcontentsline{toc}{section}{References}
+\begin{thebibliography}{99}
+
+
+\bibitem{r1} Yue Yun, T.M. Ayodele Adesanya, Robi D. Mitra (2012). \href{https://doi.org/10.1101/gr.117366.110}{A systematic study of gene expression variation at single-nucleotide resolution reveals widespread regulatory roles for uAUGs}. \textit{Genome Research}. \nolinkurl{10.1101/gr.117366.110}
+
+\bibitem{r2} Joshua A. Arribere, Wendy V. Gilbert (2013). \href{https://doi.org/10.1101/gr.150342.112}{Roles for transcript leaders in translation and mRNA decay revealed by transcript leader sequencing}. \textit{Genome Research}. \nolinkurl{10.1101/gr.150342.112}
+
+\bibitem{r3} Alexander Churbanov, Igor B Rogozin, Vladimir N Babenko, Hesham Ali, Eugene V Koonin (2005). \href{https://doi.org/10.1093/nar/gki847}{Evolutionary conservation suggests a regulatory function of AUG triplets in 5'-UTRs of eukaryotic genes}. \textit{Nucleic Acids Research}. \nolinkurl{10.1093/nar/gki847}
+
+\bibitem{r4} Alissa M Resch, Aleksey Y Ogurtsov, Igor B Rogozin, Svetlana A Shabalina, Eugene V Koonin (2009). \href{https://doi.org/10.1186/1471-2164-10-162}{Evolution of alternative and constitutive regions of mammalian 5'UTRs}. \textit{BMC Genomics}. \nolinkurl{10.1186/1471-2164-10-162}
+
+\bibitem{r5} Hong Zhang, Yirong Wang, Xinkai Wu, Xiaolu Tang, Changcheng Wu, Jian Lu (2021). \href{https://doi.org/10.1038/s41467-021-21394-y}{Determinants of genome-wide distribution and evolution of uORFs in eukaryotes}. \textit{Nature Communications}. 10.1038/s41467-021-21394-y \href{https://doi.org/10.1038/s41467-021-22435-2}{Correction}
+
+\bibitem{r6} Mengze Xu, Chenlu Liu, Wanting Jin, Yuanqiang Sun, Yuange Duan, Xiaolu Tang, Jian Lu (2026). \href{https://doi.org/10.1093/nar/gkag275}{The birth, death, and evolutionary compensation of uORFs in Drosophila}. \textit{Nucleic Acids Research}. \nolinkurl{10.1093/nar/gkag275}
+
+\bibitem{r7} Maria F. Rojas-Duran, Wendy V. Gilbert (2012). \href{https://doi.org/10.1261/rna.035865.112}{Alternative transcription start site selection leads to large differences in translation activity in yeast}. \textit{RNA}. \nolinkurl{10.1261/rna.035865.112}
+
+\bibitem{r8} Zhaolian Lu, Zhenguo Lin (2019). \href{https://doi.org/10.1101/gr.245456.118}{Pervasive and dynamic transcription initiation in Saccharomyces cerevisiae}. \textit{Genome Research}. \nolinkurl{10.1101/gr.245456.118}
+
+\bibitem{r9} Christoph S Börlin, Nevena Cvetesic, Petter Holland, David Bergenholm, Verena Siewers, Boris Lenhard, Jens Nielsen (2018). \href{https://doi.org/10.1093/femsyr/foy128}{Saccharomyces cerevisiae displays a stable transcription start site landscape in multiple conditions}. \textit{FEMS Yeast Research}. \nolinkurl{10.1093/femsyr/foy128}
+
+\bibitem{r10} Zhaolian Lu, Zhenguo Lin (2020). \href{https://doi.org/10.1101/gr.264325.120}{The origin and evolution of a distinct mechanism of transcription initiation in yeasts}. \textit{Genome Research}. \nolinkurl{10.1101/gr.264325.120}
+
+\bibitem{r11} Karl Waern, Michael Snyder (2013). \href{https://doi.org/10.1534/g3.112.003640}{Extensive Transcript Diversity and Novel Upstream Open Reading Frame Regulation in Yeast}. \textit{G3 Genes|Genomes|Genetics}. \nolinkurl{10.1534/g3.112.003640}
+
+\bibitem{r12} Vicent Pelechano, Wu Wei, Lars M. Steinmetz (2013). \href{https://doi.org/10.1038/nature12121}{Extensive transcriptional heterogeneity revealed by isoform profiling}. \textit{Nature}. \nolinkurl{10.1038/nature12121}
+
+\bibitem{r13} April Rich, Omer Acar, Anne-Ruxandra Carvunis (2024). \href{https://doi.org/10.1186/s13059-024-03287-7}{Massively integrated coexpression analysis reveals transcriptional regulation, evolution and cellular implications of the yeast noncanonical translatome}. \textit{Genome Biology}. \nolinkurl{10.1186/s13059-024-03287-7}
+
+\bibitem{r14} Gali Bai, Namrita Dhillon, Brett Meissner, Colette Felton, Harrison D. Heath, Hinrich Boeger, Angela N. Brooks (2026). \href{https://doi.org/10.64898/2026.10.08.757737}{Multi-omic long-read sequencing reveals nucleosome control of transcriptional fidelity at the isoform level}. \textit{Preprint · bioRxiv}. \nolinkurl{10.64898/2026.10.08.757737}
+
+\bibitem{r15} Gemma E May, Christina Akirtava, Matthew Agar-Johnson, Jelena Micic, John Woolford, Joel McManus (2023). \href{https://doi.org/10.7554/elife.69611}{Unraveling the influences of sequence and position on yeast uORF activity using massively parallel reporter systems and machine learning}. \textit{eLife}. \nolinkurl{10.7554/elife.69611}
+
+\bibitem{r16} Christina Akirtava, Gemma E May, C Joel McManus (2025). \href{https://doi.org/10.1093/nar/gkaf165}{Deciphering the landscape of cis-acting sequences in natural yeast transcript leaders}. \textit{Nucleic Acids Research}. \nolinkurl{10.1093/nar/gkaf165}
+
+\bibitem{r17} Christophe Malabat, Frank Feuerbach, Laurence Ma, Cosmin Saveanu, Alain Jacquier (2015). \href{https://doi.org/10.7554/elife.06722}{Quality control of transcription start site selection by nonsense-mediated-mRNA decay}. \textit{eLife}. \nolinkurl{10.7554/elife.06722}
+
+\bibitem{r18} Jackson Peter, Matteo De Chiara, Anne Friedrich, Jia-Xing Yue, David Pflieger, Anders Bergström, Anastasie Sigwalt, Benjamin Barre, Kelle Freel, Agnès Llored, Corinne Cruaud, Karine Labadie, Jean-Marc Aury, Benjamin Istace, Kevin Lebrigand, Pascal Barbry, Stefan Engelen, Arnaud Lemainque, Patrick Wincker, Gianni Liti, Joseph Schacherer (2018). \href{https://doi.org/10.1038/s41586-018-0030-5}{Genome evolution across 1,011 Saccharomyces cerevisiae isolates}. \textit{Nature}. \nolinkurl{10.1038/s41586-018-0030-5}
+
+\bibitem{r19} Victor Loegler, Anne Friedrich, Joseph Schacherer (2024). \href{https://doi.org/10.1093/g3journal/jkae245}{Overview of the Saccharomyces cerevisiae population structure through the lens of 3,034 genomes}. \textit{G3: Genes, Genomes, Genetics}. \nolinkurl{10.1093/g3journal/jkae245}
+
+\bibitem{r20} Victor Loegler, Anne Friedrich, Joseph Schacherer (2024). \href{https://doi.org/10.5281/zenodo.12580561}{Genetic variants catalog of 3,034 natural isolates of Saccharomyces cerevisiae}. \textit{Zenodo}. \nolinkurl{10.5281/zenodo.12580561}
+
+\bibitem{r21} Pieter Spealman, Armaghan W. Naik, Gemma E. May, Scott Kuersten, Lindsay Freeberg, Robert F. Murphy, Joel McManus (2017). \href{https://doi.org/10.1101/gr.221507.117}{Conserved non-AUG uORFs revealed by a novel regression analysis of ribosome profiling data}. \textit{Genome Research}. \nolinkurl{10.1101/gr.221507.117}
+
+\bibitem{r22} Haoxuan Liu, Jianzhi Zhang (2019). \href{https://doi.org/10.1016/j.cub.2019.03.054}{Yeast Spontaneous Mutation Rate and Spectrum Vary with Environment}. \textit{Current Biology}. \nolinkurl{10.1016/j.cub.2019.03.054}
+
+\bibitem{r23} Shuting Ding, Anjali Mahilkar, Yang Li, Jianzhi Zhang (2026). \href{https://doi.org/10.1126/sciadv.adj6957}{Spontaneous mutation rate and spectrum are modulated by organismal fitness}. \textit{Science Advances}. \nolinkurl{10.1126/sciadv.adj6957}
+
+\bibitem{r24} Yuan O. Zhu, Gavin Sherlock, Dmitri A. Petrov (2017). \href{https://doi.org/10.1371/journal.pgen.1006455}{Extremely Rare Polymorphisms in Saccharomyces cerevisiae Allow Inference of the Mutational Spectrum}. \textit{PLOS Genetics}. \nolinkurl{10.1371/journal.pgen.1006455}
+
+\bibitem{r25} Andreas Tsouris, Gauthier Brach, Anne Friedrich, Jing Hou, Joseph Schacherer (2024). \href{https://doi.org/10.1038/s44320-024-00021-0}{Diallel panel reveals a significant impact of low-frequency genetic variants on gene expression variation in yeast}. \textit{Molecular Systems Biology}. \nolinkurl{10.1038/s44320-024-00021-0}
+
+\bibitem{r26} Yu Zhan, Zhenbin Hu, Zhaolian Lu, Zhenguo Lin (2025). \href{https://doi.org/10.1093/nargab/lqaf152}{The patterns of alternative TSS usage explain the highly heterogeneous landscape of 5\ensuremath{^{\prime}}UTR lengths in eukaryotes}. \textit{NAR Genomics and Bioinformatics}. \nolinkurl{10.1093/nargab/lqaf152}
+
+\bibitem{r27} Shardul D. Kulkarni, Fujun Zhou, Neelam Dabas Sen, Hongen Zhang, Alan G. Hinnebusch, Jon R. Lorsch (2019). \href{https://doi.org/10.1186/s12915-019-0718-5}{Temperature-dependent regulation of upstream open reading frame translation in S. cerevisiae}. \textit{BMC Biology}. \nolinkurl{10.1186/s12915-019-0718-5}
+
+\bibitem{r28} Paul J. Russell, Jacob A. Slivka, Elaina P. Boyle, Arthur H.M. Burghes, Michael G. Kearse (2023). \href{https://doi.org/10.1261/rna.079525.122}{Translation reinitiation after uORFs does not fully protect mRNAs from nonsense-mediated decay}. \textit{RNA}. \nolinkurl{10.1261/rna.079525.122}
+
+\bibitem{r29} W. James Kent, Charles W. Sugnet, Terrence S. Furey, Krishna M. Roskin, Tom H. Pringle, Alan M. Zahler, and David Haussler (2002). \href{https://doi.org/10.1101/gr.229102}{The Human Genome Browser at UCSC}. \textit{Genome Research}. \nolinkurl{10.1101/gr.229102}
+
+\bibitem{r30} Manolis Kellis, Nick Patterson, Matthew Endrizzi, Bruce Birren, Eric S. Lander (2003). \href{https://doi.org/10.1038/nature01644}{Sequencing and comparison of yeast species to identify genes and regulatory elements}. \textit{Nature}. \nolinkurl{10.1038/nature01644}
+
+\bibitem{r31} Mathieu Blanchette, W. James Kent, Cathy Riemer, Laura Elnitski, Arian F.A. Smit, Krishna M. Roskin, Robert Baertsch, Kate Rosenbloom, Hiram Clawson, Eric D. Green, David Haussler, Webb Miller (2004). \href{https://doi.org/10.1101/gr.1933104}{Aligning Multiple Genomic Sequences With the Threaded Blockset Aligner}. \textit{Genome Research}. \nolinkurl{10.1101/gr.1933104}
+
+\bibitem{r32} Victor Loegler, Pia Thiele, Elie Teyssonnière, Andreas Tsouris, Gauthier Brach, Corinne Cruaud, Emilie Payen, Stefan Engelen, Maitreya J. Dunham, Jing Hou, Anne Friedrich, Joseph Schacherer (2025). \href{https://doi.org/10.1038/s41586-025-09637-0}{From genotype to phenotype with 1,086 near telomere-to-telomere yeast genomes}. \textit{Nature}. \nolinkurl{10.1038/s41586-025-09637-0}
+
+\bibitem{r33} Élodie Caudal, Victor Loegler, Fabien Dutreux, Nikolaos Vakirlis, Élie Teyssonnière, Claudia Caradec, Anne Friedrich, Jing Hou, Joseph Schacherer (2024). \href{https://doi.org/10.1038/s41588-024-01769-9}{Pan-transcriptome reveals a large accessory genome contribution to gene expression variation in yeast}. \textit{Nature Genetics}. \nolinkurl{10.1038/s41588-024-01769-9}
+
+\bibitem{r34} R. Leinonen, H. Sugawara, M. Shumway, on behalf of the International Nucleotide Sequence Database Collaboration (2010). \href{https://doi.org/10.1093/nar/gkq1019}{The Sequence Read Archive}. \textit{Nucleic Acids Research}. \nolinkurl{10.1093/nar/gkq1019}
+
+\bibitem{r35} Orlane Rossini, Alice Cleynen, Nikolay E Shirokikh (2026). \href{https://doi.org/10.1093/femsyr/foag052}{A refined Saccharomyces cerevisiae reference transcriptome from direct RNA sequencing, with a reusable pipeline for UTR annotation updates}. \textit{FEMS Yeast Research}. \nolinkurl{10.1093/femsyr/foag052}
+
+\bibitem{r36} A. Colin Cameron, Douglas L. Miller (2015). \href{https://doi.org/10.3368/jhr.50.2.317}{A Practitioner’s Guide to Cluster-Robust Inference}. \textit{Journal of Human Resources}. \nolinkurl{10.3368/jhr.50.2.317}
+
+\bibitem{r37} Charles R. Harris, K. Jarrod Millman, Stéfan J. van der Walt, Ralf Gommers, Pauli Virtanen, David Cournapeau, Eric Wieser, Julian Taylor, Sebastian Berg, Nathaniel J. Smith, Robert Kern, Matti Picus, Stephan Hoyer, Marten H. van Kerkwijk, Matthew Brett, Allan Haldane, Jaime Fernández del Río, Mark Wiebe, Pearu Peterson, Pierre Gérard-Marchant, Kevin Sheppard, Tyler Reddy, Warren Weckesser, Hameer Abbasi, Christoph Gohlke, Travis E. Oliphant (2020). \href{https://doi.org/10.1038/s41586-020-2649-2}{Array programming with NumPy}. \textit{Nature}. \nolinkurl{10.1038/s41586-020-2649-2}
+
+\bibitem{r38} Wes McKinney (2010). \href{https://doi.org/10.25080/majora-92bf1922-00a}{Data Structures for Statistical Computing in Python}. \textit{Proceedings of the Python in Science Conference}. \nolinkurl{10.25080/majora-92bf1922-00a}
+
+\bibitem{r39} Pauli Virtanen, Ralf Gommers, Travis E. Oliphant, Matt Haberland, Tyler Reddy, David Cournapeau, Evgeni Burovski, Pearu Peterson, Warren Weckesser, Jonathan Bright, Stéfan J. van der Walt, Matthew Brett, Joshua Wilson, K. Jarrod Millman, Nikolay Mayorov, Andrew R. J. Nelson, Eric Jones, Robert Kern, Eric Larson, C J Carey, İlhan Polat, Yu Feng, Eric W. Moore, Jake VanderPlas, Denis Laxalde, Josef Perktold, Robert Cimrman, Ian Henriksen, E. A. Quintero, Charles R. Harris, Anne M. Archibald, Antônio H. Ribeiro, Fabian Pedregosa, Paul van Mulbregt, SciPy 1.0 Contributors (2020). \href{https://doi.org/10.1038/s41592-019-0686-2}{SciPy 1.0: fundamental algorithms for scientific computing in Python}. \textit{Nature Methods}. 10.1038/s41592-019-0686-2 \href{https://doi.org/10.1038/s41592-020-0772-5}{Correction}
+
+\bibitem{r40} John D. Hunter (2007). \href{https://doi.org/10.1109/mcse.2007.55}{Matplotlib: A 2D Graphics Environment}. \textit{Computing in Science \& Engineering}. \nolinkurl{10.1109/mcse.2007.55}
+
+\bibitem{r41} Tanya Barrett, Stephen E. Wilhite, Pierre Ledoux, Carlos Evangelista, Irene F. Kim, Maxim Tomashevsky, Kimberly A. Marshall, Katherine H. Phillippy, Patti M. Sherman, Michelle Holko, Andrey Yefanov, Hyeseung Lee, Naigong Zhang, Cynthia L. Robertson, Nadezhda Serova, Sean Davis, Alexandra Soboleva (2012). \href{https://doi.org/10.1093/nar/gks1193}{NCBI GEO: archive for functional genomics data sets—update}. \textit{Nucleic Acids Research} · \nolinkurl{10.1093/nar/gks1193}
+
+\bibitem{r42} Fabian Pedregosa, Gaël Varoquaux, Alexandre Gramfort, Vincent Michel, Bertrand Thirion, Olivier Grisel, Mathieu Blondel, Peter Prettenhofer, Ron Weiss, Vincent Dubourg, Jake Vanderplas, Alexandre Passos, David Cournapeau, Matthieu Brucher, Matthieu Perrot, Édouard Duchesnay (2011). \href{https://www.jmlr.org/papers/v12/pedregosa11a.html}{Scikit-learn: Machine Learning in Python}. \textit{Journal of Machine Learning Research 12(85), 2825–2830} · JMLR 12(85)
+
+\end{thebibliography}
+\end{document}
