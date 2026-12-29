@@ -177,7 +177,7 @@ A useful test would fix the outer-position control, coverage rule and interactio
 
 We used the sacCer3 reference and gene annotation from UCSC.\cite{r29} Following the comparative approach of Kellis et al.,\cite{r30} we used the archived UCSC multiple alignment \cite{r31} to require agreement of the reference triplet with S. paradoxus and S. mikatae. Agreement imperfectly proxies ancestry. A gain here is defined relative to the reference, which can differ from the ancestral state.
 
-We considered complete triplets in the 200 bases before the annotated coding start in the screened intron-free host set. The changing base had to lie outside annotated coding spans. We excluded changes disrupting existing AUGs. The retained biallelic segregating records had at least 90\% typed and a reference frequency of at least one half. We used the archived filters and orientation records in the source analysis. The genomic coordinate is zero-based in the distributed tables. RNA notation uses U for T.
+We considered complete triplets in the 200 bases before the annotated coding start in the screened intron-free host set. The changing base had to lie outside annotated coding spans. We excluded changes disrupting existing AUGs. The retained biallelic segregating records had at least 90\% typed and a reference frequency of at least one half. We used the archived filters and orientation records in the source analysis. The genomic coordinate is zero-based in the analysis tables. RNA notation uses U for T.
 
 The extension separates 2,022 additional labels from the 1,012-label earlier union in the archive of 3,034 isolates. We required no earlier variant call at that position and no alternative carriers among the earlier labels in the joint calls. A missed earlier call remains possible. Structural variation \cite{r32} and population-specific gene content \cite{r33} limit transfer of reference coordinates across isolates. Sites, rather than carriers, contribute observations.
 
@@ -187,7 +187,7 @@ We used the S1 table of paired transcript boundaries from Pelechano, Wei and Ste
 
 For each assay, complete reads had to cover both boundaries of the coding interval on the correct strand. We required at least ten such reads per assay. Among those, the numerator also required reaching the first base of the triplet. The two fractions were averaged without weighting by library size. In a separate sensitivity analysis we substituted cumulative wild-type start signal from the archived Malabat et al. maps \cite{r17} for this mean. Independent transcript annotation studies \cite{r35} motivate sensitivity to end assignment. No reads from that annotation study entered the calculation.
 
-These restrictions yielded 58,729 earlier and 25,269 extension windows before selection of the outer-position comparisons. Multiple windows can cover the same variant. The full window ledger and the restricted site ledgers are supplied separately.
+These restrictions yielded 58,729 earlier and 25,269 extension windows before selection of the outer-position comparisons. Multiple windows can cover the same variant. We kept separate counts for all windows and for positions that met the restrictions.
 
 \mkhead{The outer-position test}
 
@@ -223,9 +223,9 @@ AUG ranked lowest in both panels (scores \ensuremath{-}7.21 and \ensuremath{-}3.
 
 \mkhead{Data, code and scope}
 
-The analysis was developed after inspection of the original results. The scripts and tables retain the full set of comparisons described here. No independent confirmation cohort was held back. An exact-distance comparison for AUG alone retained only 158 informative extension rows, with a score of \ensuremath{-}0.96. Limited common support remains the main statistical obstacle.
+The analysis was developed after inspection of the original results. No independent confirmation cohort was held back. An exact-distance comparison for AUG alone retained only 158 informative extension rows, with a score of \ensuremath{-}0.96. Limited common support remains the main statistical obstacle.
 
-The accompanying source archive contains the full covered-window ledger, input hashes, both outer-position ledgers, all plotted summaries and Python scripts. NumPy \cite{r37} and pandas \cite{r38} support the tabulation. SciPy \cite{r39} supports numerical calculations and Matplotlib \cite{r40} renders the figures. Rebuilding the initial windows requires local upstream archives. The statistical analyses and plots run from the included tables.
+The source archive contains the manuscript and figures. The underlying site ledgers, transfer tables and Python analysis scripts are outside this release. NumPy \cite{r37} and pandas \cite{r38} support the tabulation. SciPy \cite{r39} supports numerical calculations and Matplotlib \cite{r40} renders the figures. Reconstructing the windows requires the sequence and variant resources identified below.
 
 \mkhead{Chromosome holdout and scoring}
 
@@ -283,7 +283,7 @@ Adding inclusion after total cap exposure gained just 0.45 and 0.29 bits. In the
 \begin{figure}[!htbp]
 \centering
 \includegraphics[width=\linewidth,height=0.61\textheight,keepaspectratio]{figures/figS3.pdf}
-\legendtext{\textbf{Figure S3.} Predictive gains for the coverage-matched extension. Chromosome deletions assess concentration of the score. Their range is a sensitivity summary. See the archived transfer table.}
+\legendtext{\textbf{Figure S3.} Predictive gains for the coverage-matched extension. Chromosome deletions assess concentration of the score. Their range is a sensitivity summary.}
 \end{figure}
 
 \textbf{Prediction.} We used L2-penalized logistic regression with C = 1 for the primary audit. Continuous feature scaling uses training rows only. Context and band indicators are unscaled. Total log-score gain sums $\log_2$ of the augmented probability divided by baseline probability for the observed outcome. Overlapping training sets make fold scores dependent. The audit protocol was written after the original associations were known. The modal, longest, second cap-map, penalty and component checks were added subsequently. The longest observed leader is restricted to the same 200-nt window. Modal ties favor the longer leader.
