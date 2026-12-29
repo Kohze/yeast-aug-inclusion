@@ -33,7 +33,7 @@
 \maketitle
 \vspace{-1.1em}
 \begin{abstract}
-An upstream AUG can affect its host through translation only on messages that carry the site. We compared substitutions that could form AUG with the same target changes in sequence contexts that prevent it. Across 7,961 variable positions in yeast and 3,203 additional positions in an expanded survey, the ratios of target-substitution odds ratios for full versus zero transcript inclusion were 0.256 (95\% interval 0.173–0.381) and 0.280 (0.155–0.508). AUG had the most negative interaction among 64 triplets in each panel. Its separation from close competitors was uncertain. In chromosome holdouts, allowing inclusion to have a separate slope for capable sites gained 5.27 predictive bits across the extension, or 0.00165 bits per observation. The 233 positions in previously unrepresented genes lost 1.62 bits. Tighter matching reduced support and sometimes attenuated the association. The data link transcript inclusion to variant identity. They leave the selective mechanism and generalization to new genes unresolved.
+An upstream AUG can affect its host through translation only on messages that carry the site. We compared substitutions that could form AUG with the same target changes in sequence contexts that prevent it. Across 7,961 variable positions in yeast and 3,203 additional positions in an expanded survey, the ratios of target-substitution odds ratios for full versus zero transcript inclusion were 0.256 (95\% interval 0.173–0.381) and 0.280 (0.155–0.508). Although AUG had the most negative interaction among 64 triplets in both panels, its separation from close competitors was uncertain. In chromosome holdouts, allowing inclusion to have a separate slope for capable sites gained 5.27 predictive bits across the extension, or 0.00165 bits per observation. The 233 positions in previously unrepresented genes lost 1.62 bits. Tighter matching reduced support and sometimes attenuated the association. Transcript inclusion was therefore associated with variant identity, although the selective mechanism and transfer to new genes remain unresolved.
 \end{abstract}
 {\raggedright\noindent\textbf{Keywords}\quad population genetics, upstream AUGs, transcript inclusion, transcription start sites, Saccharomyces cerevisiae\par}
 
@@ -43,7 +43,7 @@ Two substitutions can change the same reference base into the same alternative a
 
 Yun and colleagues compared the creation of upstream AUGs in polymorphic yeast sequences with a simulation.\cite{r1} Arribere and Gilbert linked transcript leaders to translation and decay.\cite{r2} Mammalian studies compared all 64 triplets for conservation \cite{r3} and compared alternative with constitutive leader regions.\cite{r4} Genome-wide studies have also examined uORF distributions across eukaryotes \cite{r5} and gain, loss and compensation in flies.\cite{r6} These precedents make depletion alone a poor test of the proposed mechanism.
 
-The specific question here is whether the relationship between inclusion and allele identity changes when the same substitution completes AUG. We estimate that difference from the positions of observed variants and the ends of reference RNA molecules. We then assess how much of the result survives changes in sequence controls, coverage, host composition and distance matching.
+A leader may occur almost exclusively on complete messages of a given gene while most messages of that gene omit the leader.\cite{gs11} For a substitution that creates a start codon, it is the fraction of host messages carrying the affected position that determines how many molecules could respond directly. The specific question here is whether the relationship between inclusion and allele identity changes when the same substitution completes AUG. We estimate that difference from the positions of observed variants and the ends of reference RNA molecules. We then assess how much of the result survives changes in sequence controls, coverage, host composition and distance matching.
 
 \mkhead{Which transcripts carry the position?}
 
@@ -61,7 +61,7 @@ The denominator concerns physical coverage. Start-dependent repression in report
 
 \mkhead{A sharper decline where the change completes AUG}
 
-We compared the target base with the other observed alternatives at variable sites in the population survey of Peter et al. \cite{r18} and at additional positions in the expanded survey of Loegler et al..\cite{r19,r20} Both analyses used the same reference genome and RNA assays. The isolate collections overlap.
+We compared the target base with the other observed alternatives at variable sites in the population survey of Peter et al. \cite{r18} and at additional positions in the expanded survey of Loegler et al.\cite{r19,r20} Because the surveys overlap in isolates and use the same reference genome and RNA assays, the additional positions extend the range of sites tested without providing an independent population replicate.
 
 Pooling across inclusion levels largely obscures the difference. Target substitutions account for 613 of 1,944 AUG-capable sites (31.5\%) and 1,929 of 6,017 controls (32.1\%) in the earlier panel. In the extension the corresponding proportions are 278 of 827 (33.6\%) and 746 of 2,376 (31.4\%). The distinguishing feature is how the proportions change with inclusion.
 
@@ -105,7 +105,7 @@ In a separate analysis restricted to genes with both sequence classes, the withi
 
 \mkhead{Does AUG stand out under the same interaction test?}
 
-The earlier triplet screen uses three positions and compares mean inclusion. Here we repeat the main outer-position design for every possible target. For each target, we require its middle base and a changeable outer position. The distal base determines capability. We discard ambiguous positions and controls capable of forming the target in another frame. The response is whether the observed substitution supplies the requested base. We fit a linear probability model with precursor by position by mutation-context intercepts, ten-base bands, linear distance, inclusion and inclusion by capability. The AUG fits recover the 7,961 and 3,203 sites in the main comparison.
+To ask whether the association is specific to AUG, we repeated the outer-position comparison for every possible target. This keeps the design fixed across triplets, whereas the earlier screen compared mean inclusion using all three positions. For each target, we require its middle base and a changeable outer position. The distal base determines capability. We discard ambiguous positions and controls capable of forming the target in another frame. The response is whether the observed substitution supplies the requested base. We fit a linear probability model with precursor by position by mutation-context intercepts, ten-base bands, linear distance, inclusion and inclusion by capability. The AUG fits recover the 7,961 and 3,203 sites in the main comparison.
 
 \begin{figure}[!htbp]
 \centering
@@ -166,7 +166,7 @@ The distal base is an unavoidable difference in this design. It might change the
 
 A potential AUG need not start a translated reading frame. Some gains could extend the main protein. Choice of start site affects ribosome loading,\cite{r26} and temperature can change translation of upstream regions.\cite{r27} Mammalian reporter evidence shows that reinitiation and mRNA decay can coexist.\cite{r28} Reference read fractions reflect both production and survival. Differential capture and RNA turnover may already have altered the measured proportion of long molecules.
 
-If the site occurs on a fraction f of complete messages and all messages would otherwise contribute equally, abolishing output from site-bearing messages removes at most f of baseline output at fixed abundance. This bound does not apply when the affected class has different baseline output, the allele changes RNA abundance or more than one class responds. A separate reporter interaction analysis in the companion synthesis had weak predictive support. We therefore leave the magnitude and mechanism of any protein effect open.
+If the site occurs on a fraction f of complete messages and all messages would otherwise contribute equally, abolishing output from site-bearing messages removes at most f of baseline output at fixed abundance. This bound does not apply when the affected class has different baseline output, the allele changes RNA abundance or more than one class responds. In a separate exploratory analysis of these data, we found little predictive support for an interaction between inclusion and the predicted reporter effect (unpublished analysis). Even a measured interaction in a reporter can be compatible with several mechanisms of initiation.\cite{gs14} The population comparison alone leaves both the magnitude and mechanism of a protein effect open.
 
 \mkhead{A discriminating replication}
 
@@ -423,5 +423,7 @@ OpenAI Codex was used extensively to develop research questions, write and run a
 
 \bibitem{r42} Fabian Pedregosa, Gaël Varoquaux, Alexandre Gramfort, Vincent Michel, Bertrand Thirion, Olivier Grisel, Mathieu Blondel, Peter Prettenhofer, Ron Weiss, Vincent Dubourg, Jake Vanderplas, Alexandre Passos, David Cournapeau, Matthieu Brucher, Matthieu Perrot, Édouard Duchesnay (2011). \href{https://www.jmlr.org/papers/v12/pedregosa11a.html}{Scikit-learn: Machine Learning in Python}. \textit{Journal of Machine Learning Research 12(85), 2825–2830} · JMLR 12(85)
 
+\bibitem{gs11} Gounder R, Schmidt S. How often do yeast messenger RNAs carry an upstream reading frame? Zenodo preprint (2026). \href{https://doi.org/10.5281/zenodo.25598320}{10.5281/zenodo.25598320}.
+\bibitem{gs14} Gounder R, Schmidt S. When can ordered scanning and mixtures of independent inhibitors explain the same translation responses? Zenodo preprint (2026). \href{https://doi.org/10.5281/zenodo.25598277}{10.5281/zenodo.25598277}.
 \end{thebibliography}
 \end{document}
